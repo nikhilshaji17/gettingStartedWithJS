@@ -1,0 +1,49 @@
+NodeJS is a JS runtime, which allows you to run code outside your browser.
+
+Why this is so important is because before NodeJS, our frontend was in JS and our backend
+was in any other language.
+
+Because of NodeJS, we can do Full-Stack development in only JS.
+
+Three Pillars of JS:
+1. Types and Coercion
+2. Scope and Closure
+3. this keyword and prototypes
+
+Types and Coercion:
+- 42, 3.14 => numbers
+
+- "hello", 'hello' => string
+
+- true, false => boolean
+
+- null, undefined => empty values
+The above are primitive values.
+
+- [1, 2, 3] => array => (typeof will say object, array is a subtype of object)
+- {name: "Kyle"} => object
+
+Binary operators (+, -) are called as such because they have a left operand and right operand.
+Unary operators (!) have a single operand.
+
+The "typeof" keyword is also an unary operator.
+The object type has a lot of subtypes like arrays, Dates, regexes and so on.
+
+FOR loops:
+
+We can write a for loop as:
+for (let i = 0; i < 10; i++) {
+
+}
+
+OR 
+
+for (let student of students) {
+
+}
+
+One allows access to indices, the other gives you a direct copy of value.
+
+Procedure => A function that does not return a value
+Function => A function that returns a value.
+
