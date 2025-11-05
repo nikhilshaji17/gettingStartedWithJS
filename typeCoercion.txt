@@ -1,0 +1,80 @@
+The statement "Everything in JS is an object" is objectively false.
+
+The primitive types include: 
+undefined
+string
+booleans
+number
+symbol
+bigint
+
+Unlike other languages like C and Java, the variables do not have types. THE VALUES DO.
+
+NOTE: undefined occurs when:
+1. You declare a variable but never initialize it with a value.
+	var x;
+	typeof(x); // shows "undefined"
+
+2. You never even declare a variable
+	typeof(nonExistent); // shows "undefined"
+
+
+NaN:
+This is returned when we try to perform some numeric operation on values that are not numbers:
+Example:
+	let greeting = "Hello";
+	let test = greeting / 2;
+	console.log(test); // We get NaN
+
+NOTE: Although the variable greeting is not a number (it is a string), if we use Number.isNaN()
+	on it, it will give us false. The variable test on the other hand will give us true.
+
+NOTE: The global isNaN() function and the Number.isNaN() function have different behavior in certain scenarios.
+	isNaN() does implicit type coercion, and Number.isNaN() doesn't. Use Number.isNaN()
+
+new keyword:
+Use the new keyword to create:
+1. Object()
+2. Date()
+3. Function()
+4. Array()
+5. Error()
+6. RegExp()
+
+Do not use it with:
+1. String()
+2. Boolean()
+3. Number()
+
+Example:
+	let currentDay = new Date("March 6, 2019");
+
+By doing the above, we can now use the methods in the Date() object.
+
+Think of new as creating an object of a pre-written class in JS. (That's literally what
+	an object is tho.)
+
+Falsy and Truthy:
+The following values become false, when you try to convert them to a boolean:
+"" (empty string)
+0
+-0
+NaN
+false
+undefined
+null
+
+console.log(typeof(16+"")); // This is shorthand for string conversion.
+console.log(typeof(!!(16+""))); // This is shorthand for boolean conversion.
+
+The safer way to do the above two is to use String() and Boolean();
+
+Checking equality:
+Double equals => allows coercion.
+Triple equals => disallows coercion.
+
+NOTE: When both the operands you are comparing have the same type, both 
+	double and triple equals have the same effect.
+
+Double equals would be useful if we are checking whether a null and an undefined are equal
+	to each other.
