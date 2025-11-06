@@ -1,0 +1,57 @@
+Scope => Where should I look for things.
+
+"undefined" and "undeclared" are different states.
+
+Function expression => A function that is assigned a value somewhere.
+This allows us to pass functions as parameters or assigned to variables.
+
+Because functions can be assigned to variables, they are called first-class values.
+variables and objects are also first-class values.
+
+Examples:
+var classHandler = function (){
+	...
+} // This is called an anonymous function expression since it has no name
+
+var classHandler = function keyHandler() {
+	...
+} // This is called a named function expression.
+
+IIFE => Immediately Invoked Function Expression.
+
+Syntax:
+	var teacher = "Kyle";
+	(
+		function anotherTeacher() {
+			teacher = "Suzy";
+			console.log(teacher);
+		}
+	)();
+	console.log(teacher);
+
+This immediately calls the function. That is why we have the parenthesis after the function.
+	(Since we're calling it there itself). We can also pass params to those ().
+
+Higher order functions:
+Functions that:
+1. Accept a function as parameter.
+2. Returns a function as a result
+3. Do both.
+
+Pure functions:
+1. They return the same output for the same input every time. (a + b will always give you the same value).
+2. Has no side effects (Does not modify any external variables, like a counter).
+
+Closure:
+Closure is when a function "remembers" the variables outside of it, even when you pass that 
+function elsewhere.
+
+Example:
+function ask(question) {
+	setTimeout(() => {console.log(question)}, 200);
+}
+
+ask("What is closure?");
+- The setTimeout function refers to the correct value of question, though we never pass 
+	it into the function as a param.
+
