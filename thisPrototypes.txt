@@ -1,0 +1,67 @@
+this:
+
+A function's "this" keyword references the execution context for that call. It is decided 
+entirely by how the function is called.
+
+A this-aware function can have a different context each time it is called. This is called
+dynamic context.
+
+NOTE: A different way to call a function is given below:
+
+function ask(question) {
+	console.log(this.teacher, question)
+}
+
+function otherClass() {
+	var myTeacher = {
+		teacher: "Kyle"
+	};
+	ask.call(myTeacher, "What is binding?"); // This .call() method allows you to attach context to your function,
+		// and the first param you pass is the object who's context you want to refer to is.
+}
+
+otherClass();
+
+There is implicit and explicit binding. The above example is explicit binding, because we
+	explicitly pass in the context object.
+
+If an object calls a method, then that object is the context of that method. This is implicit 
+	binding.
+
+Example:
+let myQuestion = {
+	question: "Is this gonna work?",
+	ask() {
+		console.log(this.question);
+	}
+};
+
+let yourQuestion = {
+	question: "Is this gonna work now?",
+	ask() {
+		console.log(this.question);
+	}
+};
+
+myQuestion.ask(); // Implicit binding
+myQuestion.ask.call(myQuestion); // Explicit binding, we pass the exact object.
+myQuestion.ask.call(yourQuestion); // // Explicit binding, and the output changes this time.
+
+Prototypes:
+function Workshop(teacher) {
+	this.teacher = teacher;
+};
+
+Workshop.prototype.ask = function() {
+	console.log(this.teacher + ", isn't this difficult?");
+};
+
+let js = new Workshop("Kyle");
+let react = new Workshop("Brian");
+
+js.ask();
+react.ask();
+
+This is how classes work in the background.
+
+Prototype = an object where any instances are going to be linked to or delegate to.
